@@ -14,6 +14,11 @@ setfmt = ({node, name: n, value: v}) ->
   if n in <[width height mode alt]>
     if v? => node.setAttribute attrname(n), v
     else node.removeAttribute attrname(n)
+    # the real image is the background ( `src` is a 1px gif ), so the ratio can't come from the image.
+    # keep the ratio of width / height for hosts narrowing it ( e.g., `max-width: 100%; height: auto` ).
+    if n in <[width height]> =>
+      [w, h] = [+node.getAttribute(\width), +node.getAttribute(\height)]
+      node.style.aspectRatio = if w > 0 and h > 0 => "#w / #h" else ''
   else if n in <[fit]> => node.style.backgroundSize = fit2size v
   else if n in <[repeat]> => node.style.backgroundRepeat = v or 'no-repeat'
   else if n in <[position]> => node.style.backgroundPosition = v or '50% 50%'
