@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.8
+
+ - set `aspect-ratio` from width / height, so hosts narrowing the image ( e.g., `max-width: 100%; height: auto` ) keep its ratio
+
+
 ## v0.0.7
 
  - dismiss caret when unbinding so caret won't be visible if editor is reused

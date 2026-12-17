@@ -37,7 +37,7 @@ getfmt = function(arg$){
   }
 };
 setfmt = function(arg$){
-  var node, n, v, lc;
+  var node, n, v, ref$, w, h, lc;
   node = arg$.node, n = arg$.name, v = arg$.value;
   if (n === 'mode' && !v) {
     v = {
@@ -46,9 +46,13 @@ setfmt = function(arg$){
   }
   if (n === 'width' || n === 'height' || n === 'mode' || n === 'alt') {
     if (v != null) {
-      return node.setAttribute(attrname(n), v);
+      node.setAttribute(attrname(n), v);
     } else {
-      return node.removeAttribute(attrname(n));
+      node.removeAttribute(attrname(n));
+    }
+    if (n === 'width' || n === 'height') {
+      ref$ = [+node.getAttribute('width'), +node.getAttribute('height')], w = ref$[0], h = ref$[1];
+      return node.style.aspectRatio = w > 0 && h > 0 ? w + " / " + h : '';
     }
   } else if (n === 'fit') {
     return node.style.backgroundSize = fit2size(v);
